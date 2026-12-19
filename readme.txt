@@ -4,7 +4,7 @@ Tags: media library, unused images, duplicate images, cleanup
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 
 Shows in the Media Library which files are not used anywhere on the site, and which were uploaded more than once.
@@ -23,7 +23,15 @@ Where it looks: the content and settings of every page, post, product and other 
 
 It cannot see files used outside the site or written into code it does not read. Look at a file before deleting it.
 
+Reports to Relevant: once a day, and when one of Relevant's plugins is installed, updated, switched on or off or deleted, the site tells Relevant AS its address, its WordPress and PHP versions, the plugin's version and the newer one WordPress offers, how many users of each role have access, and the role (never the name) of the user behind the change; also what the plugin says of itself: its description, author, requirements, latest changes and the pictures of its README. This is how Relevant knows where a fix is needed. Relevant can ask the site to report or to update the plugin. Nothing runs on the site's own pages.
+
 == Changelog ==
+
+= 1.2.0 =
+* Reports to Relevant: the site tells Relevant AS which version of WP Media Usage it has and when it is installed, updated, switched on or off or deleted, so Relevant knows where an update is needed, and can update it from afar. No files and nothing from the Media Library are sent; what is sent is listed in the plugin's description. The checks and the marks work as before.
+* Updates: the site reads one small file of the latest release instead of asking GitHub's API, which allows few requests from one server. No more "Could not determine if updates are available" (HTTP status code: 403) where many sites or plugins share a server. This update itself may still meet it once: try again an hour later.
+* Fixed: a needless scrollbar in the Media Library's toolbar, beside the checkboxes.
+* Deleting the plugin also removes its stored update check.
 
 = 1.1.0 =
 * Mark duplicate files: a second checkbox; exact copies (the same file uploaded again under any name) get a Duplicate label, a Duplicates filter, their copies in the details and the list.

@@ -2,10 +2,13 @@
 * text=auto eol=lf
 
 # Not part of the installable plugin (left out of a zip made by git archive).
+# README.md goes with it: the beacon reads its pictures there.
 /.github        export-ignore
 /.github/**     export-ignore
 /.gitattributes export-ignore
 /CLAUDE.md      export-ignore
+/docs           export-ignore
+/docs/**        export-ignore
 /tests          export-ignore
 /tests/**       export-ignore
 /.gitignore     export-ignore

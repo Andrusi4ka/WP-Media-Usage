@@ -1,4 +1,4 @@
-# Publishes a release with wp-media-usage.zip for every "vX.Y.Z" tag; sites with the plugin then see the update
+# Publishes a release with wp-media-usage.zip and update.json for every "vX.Y.Z" tag; sites with the plugin then see the update
 # (includes/class-wmu-updates.php). Only once the tests (tests.yml) have passed for that tag: otherwise no release.
 name: Release
 
@@ -41,7 +41,16 @@ jobs:
           cd build
           zip -qr ../wp-media-usage.zip wp-media-usage
 
+      # What the sites read to see the update (instead of GitHub's API, which allows few requests): no release without it.
+      - name: Build update.json
+        run: |
+          php .github/update-json.php > update.json
+          jq -e --arg version "${GITHUB_REF_NAME#v}" '.version == $version and (.sections.changelog | contains($version)) and (.download_url | endswith("/v" + $version + "/wp-media-usage.zip"))' update.json
+
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
-          files: wp-media-usage.zip
+          files: |
+            wp-media-usage.zip
+            update.json
+          fail_on_unmatched_files: true
           generate_release_notes: true

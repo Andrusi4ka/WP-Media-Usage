@@ -37,7 +37,7 @@ Small files, one job each (user's request, 2026-11-19: no large files or functio
 ## WordPress's grid toolbar: two traps (found 2026-11-19)
 
 - It hides **every `<label>`** in it but the search's (`.media-frame.mode-grid .media-toolbar label:not(.media-search-input-label)`: 1px, clipped; its filters' labels are for screen readers). The checkbox is a label: media.css shows it again with a stronger selector. The user saw no checkbox until then.
-- It has `overflow:auto`: anything sticking out (the "i" tooltip) is cut off. media.css lets it overflow only while the tip shows (`:has(.wmu-tip:hover)`).
+- It has `overflow:auto`: anything sticking out (the "i" tooltip) is cut off. media.css lets it overflow only while the tip shows (`:has(.wmu-tip:hover)`), and the hidden tip is `display:none`: merely invisible, it gave the toolbar a scrollbar (fixed in 1.2.0).
 - Check such things by rendering the toolbar's markup with WordPress's own CSS (buttons, media-views, wp-admin media, dashicons) in Chrome; the agent cannot log in to the admin.
 
 The "i" beside the checkbox (`WMU_Assets::tip()`, user's request): what it does, where it looks, what it cannot see; `.wmu-tip` as WP Banner's tip (text on #1d2327, pre-line).
@@ -49,11 +49,17 @@ The "i" beside the checkbox (`WMU_Assets::tip()`, user's request): what it does,
 - Questions are discussion only; code after an explicit go-ahead. Commit / push / release only when asked; no Claude co-author.
 - Never write to the site database in tests (the dry run only reads; the user activated the plugin).
 
+## Beacon and updates (since 1.2.0)
+
+- `beacon/` reports to Relevant's Plugin Monitor, registered in `wp-media-usage.php` with `upload_files`. The folder is the same in every plugin: never change it here, least of all `public_key` and `address_file` in `beacon/config.php`.
+- The centre shows `docs/icon.svg` and the pictures in `README.md` (from the release's tag), so `README.md` is in the zip and `docs/` is not.
+- Sites read the release's `update.json` (made by `.github/update-json.php` from the header and `readme.txt`), not GitHub's API. A git working copy gets no updates (`WMU_Updates::is_working_copy()`).
+
 ## Releases
 
-Repository https://github.com/Andrusi4ka/WP-Media-Usage (public), branch main. Updates: `class-wmu-updates.php` (Plugin Update Checker in `vendor/`, release asset `wp-media-usage.zip`), header `Update URI`. A release: the same version in the header, `WMU_VERSION` and readme.txt Stable tag (+ a Changelog entry), then tag vX.Y.Z: release.yml runs tests.yml, checks the three match and builds the zip (git archive, export-ignore). Only on the user's command. Released: v1.0.0 (2026-11-19), v1.1.0 (2026-11-20: duplicates). The local folder is the git working copy: never update it through WordPress here (that wipes .git, as it did WP Swiper's).
+Repository https://github.com/Andrusi4ka/WP-Media-Usage (public), branch main. Updates: `class-wmu-updates.php` (Plugin Update Checker in `vendor/`, release assets `wp-media-usage.zip` and `update.json`), header `Update URI`. A release: the same version in the header, `WMU_VERSION` and readme.txt Stable tag (+ a Changelog entry), then tag vX.Y.Z: release.yml runs tests.yml, checks the three match and builds the zip (git archive, export-ignore) and update.json. Only on the user's command. Released: v1.0.0 (2026-11-19), v1.1.0 (2026-11-20: duplicates), v1.2.0 (2026-12-19: beacon, update.json). The local folder is the git working copy: never update it through WordPress here (that wipes .git, as it did WP Swiper's).
 
 ## Not done yet
 
 - Translations (.pot).
-- Duplicates (released in 1.1.0): not yet seen in a real browser (the user was asked to check: upload one photo twice, tick Mark duplicate files, open Show duplicates).
+- Duplicates: the marks and the window seen working in the user's browser (2026-12-19, 23 groups); Delete permanently in the window not yet confirmed.

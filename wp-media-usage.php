@@ -3,7 +3,7 @@
  * Plugin Name:       WP Media Usage
  * Plugin URI:        https://relevant.no/
  * Description:       Shows in the Media Library which files are not used anywhere on the site (an Unused mark, a filter, Ignore) and which were uploaded more than once (a Duplicate mark, a filter, a window with each copy and where it is used).
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -16,10 +16,14 @@
 // "Update URI": updates come from this plugin's GitHub releases (WMU_Updates), never from wordpress.org.
 defined('ABSPATH') || exit;
 
-define('WMU_VERSION', '1.1.0');
+define('WMU_VERSION', '1.2.0');
 define('WMU_FILE', __FILE__);
 define('WMU_DIR', plugin_dir_path(__FILE__));
 define('WMU_URL', plugin_dir_url(__FILE__));
+
+// Reports to Relevant (beacon/README.md): never on the site's own pages. The capability is WMU_Ajax::SCAN_CAP.
+require_once WMU_DIR.'beacon/load.php';
+Relevant_Beacon_Loader::plugin('wp-media-usage', __FILE__, 'WP Media Usage', 'upload_files', 'Andrusi4ka/WP-Media-Usage');
 
 // Finding media (no WordPress), the scan (its course, its reading, its result), exact copies (no WordPress, their check, the
 // copies shown, their window), the Media Library (marks, places, its parts).

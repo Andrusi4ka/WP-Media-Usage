@@ -27,8 +27,9 @@
 /* The "i" beside the checkbox, as WP Banner's: its text on a dark background, below it, on hover or focus. */
 .wmu-tip{position:relative;display:inline-flex;flex:0 0 auto;width:16px;height:16px;font-size:16px;color:#a7aaad;cursor:help}
 .wmu-tip:hover,.wmu-tip:focus-visible{color:#2271b1;outline:none}
-.wmu-tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:-8px;z-index:100;width:max-content;max-width:min(360px,80vw);padding:8px 10px;border-radius:4px;background:#1d2327;color:#fff;font:400 12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-line;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;visibility:hidden;transition:opacity .1s;pointer-events:none}
-.wmu-tip:hover::after,.wmu-tip:focus-visible::after{opacity:1;visibility:visible}
+.wmu-tip::after{content:attr(data-tip);display:none;position:absolute;top:calc(100% + 6px);left:-8px;z-index:100;width:max-content;max-width:min(360px,80vw);padding:8px 10px;border-radius:4px;background:#1d2327;color:#fff;font:400 12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:pre-line;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+/* display, not visibility: a hidden tip that still takes its place gives the toolbar (overflow:auto) a scrollbar. */
+.wmu-tip:hover::after,.wmu-tip:focus-visible::after{display:block}
 /* WordPress's toolbar scrolls what overflows it (overflow:auto) and would cut the text off: only while it shows, it may overflow. */
 .media-frame .media-toolbar:has(.wmu-tip:hover),.media-frame .media-toolbar:has(.wmu-tip:focus-visible){overflow:visible}
 .column-wmu_usage{width:18%}
